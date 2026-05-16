@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Expense Tracker Dashboard</title>
+</head>
+<body>
+
+  <!-- Authentication Section -->
+  <section id="authentication-page" class="authentication-page">
+    <header class="auth-header">
+      <h1>Smart Expense Tracker</h1>
+      <p>Secure access to your financial dashboard.</p>
+    </header>
+
+    <div class="auth-forms">
+      <!-- Login Form -->
+      <article id="login-card" class="auth-card login-card">
+        <h2>Login</h2>
+        <form id="login-form" class="auth-form" method="post" action="#">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+          </div>
+          <div class="form-group form-checkbox">
+            <input type="checkbox" id="remember-me" name="remember">
+            <label for="remember-me">Remember me</label>
+          </div>
+          <div class="form-actions">
+            <a href="#forgot-password" class="link-forgot-password">Forgot password?</a>
+            <button type="submit" id="login-button" class="button login-button">Login</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Signup Form -->
+      <article id="signup-card" class="auth-card signup-card">
+        <h2>Sign Up</h2>
+        <form id="signup-form" class="auth-form" method="post" action="#">
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm-password">Confirm Password</label>
+            <input type="password" id="signup-confirm-password" name="confirmPassword" placeholder="Confirm your password" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="signup-button" class="button signup-button">Sign Up</button>
+          </div>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <!-- Main Dashboard Layout -->
+  <main id="dashboard-page" class="dashboard-page">
+    <!-- Sidebar Navigation -->
+    <aside id="dashboard-sidebar" class="dashboard-sidebar">
+      <div class="brand-panel">
+        <h2>ExpenseTracker</h2>
+        <p>Smart finance control.</p>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#dashboard-overview">Dashboard</a></li>
+          <li class="nav-item"><a href="#expenses-section">Expenses</a></li>
+          <li class="nav-item"><a href="#budget-management">Budget</a></li>
+          <li class="nav-item"><a href="#analytics-section">Analytics</a></li>
+          <li class="nav-item"><a href="#recent-transactions">Transactions</a></li>
+          <li class="nav-item"><a href="#reports-section">Reports</a></li>
+          <li class="nav-item"><a href="#settings-section">Settings</a></li>
+          <li class="nav-item"><a href="#logout-action">Logout</a></li>
+        </ul>
+      </nav>
+      <section class="sidebar-footer">
+        <p>Version 1.0</p>
+      </section>
+    </aside>
+
+    <div class="dashboard-content">
+      <!-- Top Navbar -->
+      <header id="top-navbar" class="top-navbar">
+        <div class="navbar-left">
+          <h1 id="dashboard-title">Dashboard</h1>
+          <p class="navbar-subtitle">Welcome back, manage your finances with clarity.</p>
+        </div>
+        <div class="navbar-right">
+          <div class="notification-panel">
+            <button type="button" class="notification-button">Notifications</button>
+            <span class="notification-count">3</span>
+          </div>
+          <div class="user-summary">
+            <span class="user-name">Alex Morgan</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Welcome Section -->
+      <section id="dashboard-overview" class="dashboard-overview">
+        <article class="welcome-card">
+          <h2>Welcome back, Alex</h2>
+          <p>Your financial snapshot for today is ready. Review your expenses, budget, and reports below.</p>
+        </article>
+      </section>
+
+      <!-- Dashboard Statistics Cards -->
+      <section id="statistics-cards" class="statistics-cards">
+        <article class="stat-card stat-total-balance">
+          <h3>Total Balance</h3>
+          <p class="stat-value">$12,450.00</p>
+          <p class="stat-description">Current available balance across accounts.</p>
+        </article>
+        <article class="stat-card stat-total-income">
+          <h3>Total Income</h3>
+          <p class="stat-value">$8,750.00</p>
+          <p class="stat-description">Income received this month.</p>
+        </article>
+        <article class="stat-card stat-total-expenses">
+          <h3>Total Expenses</h3>
+          <p class="stat-value">$3,100.00</p>
+          <p class="stat-description">Expenses recorded this month.</p>
+        </article>
+        <article class="stat-card stat-savings">
+          <h3>Savings</h3>
+          <p class="stat-value">$4,500.00</p>
+          <p class="stat-description">Money saved toward your goals.</p>
+        </article>
+        <article class="stat-card stat-monthly-budget">
+          <h3>Monthly Budget</h3>
+          <p class="stat-value">$5,000.00</p>
+          <p class="stat-description">Budget allocated for monthly spending.</p>
+        </article>
+      </section>
+
+      <!-- Search and Filter Section -->
+      <section id="search-filter-section" class="search-filter-section">
+        <form id="search-filter-form" class="search-filter-form" action="#" method="get">
+          <div class="form-group">
+            <label for="transaction-search">Search Transactions</label>
+            <input type="search" id="transaction-search" name="search" placeholder="Search by description or ID">
+          </div>
+          <div class="form-group">
+            <label for="category-filter">Category Filter</label>
+            <select id="category-filter" name="category">
+              <option value="">All Categories</option>
+              <option value="food">Food</option>
+              <option value="shopping">Shopping</option>
+              <option value="travel">Travel</option>
+              <option value="bills">Bills</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="health">Health</option>
+              <option value="education">Education</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date-filter">Date Filter</label>
+            <input type="date" id="date-filter" name="date">
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="button reset-filter-button">Reset Filter</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="main-grid">
+        <!-- Expense Management Section -->
+        <section id="expenses-section" class="expense-management-section">
+          <header class="section-header">
+            <h2>Expense Management</h2>
+            <p>Track and add expenses quickly.</p>
+          </header>
+          <article class="expense-form-card">
+            <form id="add-expense-form" class="add-expense-form" method="post" action="#">
+              <div class="form-group">
+                <label for="expense-title">Expense Title</label>
+                <input type="text" id="expense-title" name="expenseTitle" placeholder="Groceries at market" required>
+              </div>
+              <div class="form-group">
+                <label for="expense-amount">Amount</label>
+                <input type="number" id="expense-amount" name="amount" placeholder="0.00" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="expense-category">Category</label>
+                <select id="expense-category" name="category" required>
+                  <option value="">Select category</option>
+                  <option value="food">Food</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="travel">Travel</option>
+                  <option value="bills">Bills</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="health">Health</option>
+                  <option value="education">Education</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="expense-date">Date</label>
+                <input type="date" id="expense-date" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="expense-notes">Notes</label>
+                <textarea id="expense-notes" name="notes" rows="4" placeholder="Add additional details"></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" id="add-expense-button" class="button add-expense-button">Add Expense</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Expense Categories -->
+          <article id="expense-categories" class="expense-categories">
+            <header class="section-header">
+              <h3>Expense Categories</h3>
+            </header>
+            <ul class="category-list">
+              <li class="category-item">Food</li>
+              <li class="category-item">Shopping</li>
+              <li class="category-item">Travel</li>
+              <li class="category-item">Bills</li>
+              <li class="category-item">Entertainment</li>
+              <li class="category-item">Health</li>
+              <li class="category-item">Education</li>
+              <li class="category-item">Other</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Recent Transactions Section -->
+        <section id="recent-transactions" class="recent-transactions-section">
+          <header class="section-header">
+            <h2>Recent Transactions</h2>
+            <p>Review the latest activity in your account.</p>
+          </header>
+          <article class="transactions-card">
+            <table id="transactions-table" class="transactions-table">
+              <caption>Latest transactions list</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Transaction ID</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TXN-1001</td>
+                  <td>2026-05-14</td>
+                  <td>Food</td>
+                  <td>Grocery shopping</td>
+                  <td>$125.40</td>
+                  <td>Completed</td>
+                  <td><button type="button" class="table-action-button">View</button></td>
+                </tr>
+                <tr>
+                  <td>TXN-1002</td>
+                  <td>2026-05-13</td>
+                  <td>Travel</td>
+                  <td>Taxi fare</td>
+                  <td>$24.00</td>
+                  <td>Completed</td>
+                  <td><button type="button" class="table-action-button">View</button></td>
+                </tr>
+                <tr>
+                  <td>TXN-1003</td>
+                  <td>2026-05-12</td>
+                  <td>Shopping</td>
+                  <td>New headphones</td>
+                  <td>$79.99</td>
+                  <td>Pending</td>
+                  <td><button type="button" class="table-action-button">View</button></td>
+                </tr>
+                <tr>
+                  <td>TXN-1004</td>
+                  <td>2026-05-11</td>
+                  <td>Bills</td>
+                  <td>Utility payment</td>
+                  <td>$210.75</td>
+                  <td>Completed</td>
+                  <td><button type="button" class="table-action-button">View</button></td>
+                </tr>
+                <tr>
+                  <td>TXN-1005</td>
+                  <td>2026-05-10</td>
+                  <td>Entertainment</td>
+                  <td>Streaming subscription</td>
+                  <td>$15.99</td>
+                  <td>Completed</td>
+                  <td><button type="button" class="table-action-button">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <!-- Budget Management Section -->
+        <section id="budget-management" class="budget-management-section">
+          <header class="section-header">
+            <h2>Budget Management</h2>
+            <p>Plan your spending with confidence.</p>
+          </header>
+          <article class="budget-form-card">
+            <form id="budget-form" class="budget-form" method="post" action="#">
+              <div class="form-group">
+                <label for="monthly-budget">Monthly Budget</label>
+                <input type="number" id="monthly-budget" name="monthlyBudget" placeholder="5000" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="remaining-balance">Remaining Balance</label>
+                <input type="text" id="remaining-balance" name="remainingBalance" value="$1,900.00" readonly>
+              </div>
+              <div class="form-group">
+                <label for="budget-status">Budget Status</label>
+                <input type="text" id="budget-status" name="budgetStatus" value="On track" readonly>
+              </div>
+              <div class="form-group">
+                <label for="savings-target">Savings Target</label>
+                <input type="number" id="savings-target" name="savingsTarget" placeholder="1500" step="0.01" required>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="button update-budget-button">Update Budget</button>
+              </div>
+            </form>
+          </article>
+          <div class="budget-summary-cards">
+            <article class="budget-summary-card">
+              <h3>Budget Used</h3>
+              <p>$3,100.00</p>
+            </article>
+            <article class="budget-summary-card">
+              <h3>Budget Remaining</h3>
+              <p>$1,900.00</p>
+            </article>
+            <article class="budget-summary-card">
+              <h3>Savings Progress</h3>
+              <p>45%</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics-section" class="analytics-section">
+          <header class="section-header">
+            <h2>Analytics</h2>
+            <p>Visualize your financial performance.</p>
+          </header>
+          <div class="analytics-grid">
+            <article class="analytics-card pie-chart-card">
+              <h3>Expense Distribution</h3>
+              <div class="chart-placeholder" id="pie-chart-placeholder">
+                <p>Pie chart placeholder</p>
+              </div>
+            </article>
+            <article class="analytics-card bar-graph-card">
+              <h3>Spending Trends</h3>
+              <div class="chart-placeholder" id="bar-graph-placeholder">
+                <p>Bar graph placeholder</p>
+              </div>
+            </article>
+            <article class="analytics-card comparison-chart-card">
+              <h3>Income vs Expense</h3>
+              <div class="chart-placeholder" id="income-expense-placeholder">
+                <p>Income vs Expense chart placeholder</p>
+              </div>
+            </article>
+            <article class="analytics-card monthly-analytics-card">
+              <h3>Monthly Analytics</h3>
+              <div class="chart-placeholder" id="monthly-analytics-placeholder">
+                <p>Monthly analytics summary placeholder</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" class="reports-section">
+          <header class="section-header">
+            <h2>Reports</h2>
+            <p>Export reports and review financial insights.</p>
+          </header>
+          <article class="report-actions-card">
+            <div class="report-actions">
+              <button type="button" class="button download-report-button">Download Report</button>
+              <button type="button" class="button export-transactions-button">Export Transactions</button>
+            </div>
+          </article>
+          <article class="report-summary-card">
+            <h3>Monthly Report Summary</h3>
+            <p>Summary of expenses, income, and savings for the current month.</p>
+          </article>
+          <article class="financial-insights-card">
+            <h3>Financial Insights</h3>
+            <ul>
+              <li>Top spending categories for the month.</li>
+              <li>Income vs expense trends over time.</li>
+              <li>Recommendations for savings improvements.</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- User Profile Section -->
+        <section id="user-profile-section" class="user-profile-section">
+          <header class="section-header">
+            <h2>User Profile</h2>
+            <p>Manage your account and security settings.</p>
+          </header>
+          <article class="profile-card">
+            <div class="profile-image" id="profile-image-placeholder" aria-label="Profile image placeholder">
+              <span>Profile Image</span>
+            </div>
+            <div class="profile-details">
+              <h3 id="profile-username">Alex Morgan</h3>
+              <p id="profile-email">alex.morgan@example.com</p>
+              <div class="profile-actions">
+                <button type="button" class="button edit-profile-button">Edit Profile</button>
+                <button type="button" class="button change-password-button">Change Password</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="settings-section">
+          <header class="section-header">
+            <h2>Settings</h2>
+            <p>Configure your preferences and account options.</p>
+          </header>
+          <article class="settings-card">
+            <form id="settings-form" class="settings-form" method="post" action="#">
+              <fieldset class="settings-group">
+                <legend>Theme Settings</legend>
+                <div class="form-group">
+                  <label for="theme-select">Select Theme</label>
+                  <select id="theme-select" name="theme">
+                    <option value="auto">Auto</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                  </select>
+                </div>
+              </fieldset>
+              <fieldset class="settings-group">
+                <legend>Notification Settings</legend>
+                <div class="form-group form-checkbox">
+                  <input type="checkbox" id="email-notifications" name="emailNotifications" checked>
+                  <label for="email-notifications">Email notifications</label>
+                </div>
+                <div class="form-group form-checkbox">
+                  <input type="checkbox" id="push-notifications" name="pushNotifications">
+                  <label for="push-notifications">Push notifications</label>
+                </div>
+              </fieldset>
+              <fieldset class="settings-group">
+                <legend>Currency Selection</legend>
+                <div class="form-group">
+                  <label for="currency-select">Default Currency</label>
+                  <select id="currency-select" name="currency">
+                    <option value="usd">USD</option>
+                    <option value="eur">EUR</option>
+                    <option value="gbp">GBP</option>
+                  </select>
+                </div>
+              </fieldset>
+              <fieldset class="settings-group">
+                <legend>Account Preferences</legend>
+                <div class="form-group">
+                  <label for="language-select">Preferred Language</label>
+                  <select id="language-select" name="language">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                  </select>
+                </div>
+              </fieldset>
+              <div class="form-actions">
+                <button type="submit" class="button save-settings-button">Save Settings</button>
+              </div>
+            </form>
+          </article>
+        </section>
+      </div>
+
+      <!-- Footer Section -->
+      <footer id="dashboard-footer" class="dashboard-footer">
+        <div class="footer-left">
+          <p>&copy; 2026 Smart Expense Tracker. All rights reserved.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#quick-link-dashboard">Dashboard</a>
+          <a href="#quick-link-reports">Reports</a>
+          <a href="#quick-link-support">Support</a>
+        </div>
+        <div class="footer-contact">
+          <p>Contact: support@expensetracker.com</p>
+          <p>Phone: +1 555 123 4567</p>
+          <div class="social-placeholders">
+            <span>LinkedIn</span>
+            <span>Twitter</span>
+            <span>Facebook</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+</body>
+</html>
